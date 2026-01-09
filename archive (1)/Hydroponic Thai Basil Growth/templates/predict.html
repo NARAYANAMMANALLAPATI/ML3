@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Predict Height</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>Predict Plant Height</h2>
+
+    <form method="post" class="container">
+        <input name="temperature" step="any" placeholder="Temperature">
+        <input name="humidity" step="any" placeholder="Humidity">
+        <input name="light" step="any" placeholder="Light Intensity">
+        <input name="ph" step="any" placeholder="pH">
+        <input name="tds" step="any" placeholder="TDS">
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if result %}
+        <h3>🌿 Height = {{ result }} cm</h3>
+    {% endif %}
+
+    <a href="/logout">Logout</a>
+</div>
+</body>
+</html>
